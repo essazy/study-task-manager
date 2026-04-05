@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Task Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: #fafaf8;
+            color: #1a1a1a;
+        }
+
+        #app {
+            display: flex;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .header {
+            padding: 32px 40px;
+            background-color: #fff;
+            border-bottom: 1px solid #e8e8e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #999;
+            margin: 0;
+        }
+
+        .progress-ring {
+            text-align: center;
+        }
+
+        .progress-text {
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 320px;
+            background-color: #fff;
+            border-right: 1px solid #e8e8e6;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .sidebar-header {
+            padding: 20px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e8e8e6;
+        }
+
+        .sidebar-header h2 {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .btn-small {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: none;
+            background-color: #f0f0ee;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .btn-small:hover {
+            background-color: #e8e8e6;
+        }
+
+        .topics-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .topic-item {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            border-left: 4px solid transparent;
+        }
+
+        .topic-item:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .topic-item.active {
+            background-color: rgba(100, 100, 100, 0.08);
+        }
+
+        .topic-content {
+            flex: 1;
+        }
+
+        .topic-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .topic-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: #999;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background-color: #e8e8e6;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .tasks-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #fafaf8;
+            overflow: hidden;
+        }
+
+        .tasks-header {
+            padding: 24px 32px;
+            background-color: #fff;
+            border-bottom: 1px solid #e8e8e6;
+        }
+
+        .tasks-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+
+        .tasks-header p {
+            font-size: 13px;
+            color: #999;
+            margin: 0;
+        }
+
+        .add-task-form {
+            padding: 16px 32px;
+            display: flex;
+            gap: 8px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #e8e8e6;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #FF6B6B;
+        }
+
+        .btn-add {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            border: none;
+            background-color: #1a1a1a;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .btn-add:hover {
+            background-color: #333;
+        }
+
+        .tasks-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 32px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .task-item {
+            padding: 16px;
+            background-color: #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #e8e8e6;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border-radius: 6px;
+            border: 2px solid;
+            background-color: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .task-title {
+            margin: 0 0 6px 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        .task-title.completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: none;
+            background-color: #f0f0ee;
+            color: #666;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .btn-icon:hover {
+            background-color: #e8e8e6;
+        }
+
+        .btn-icon.delete {
+            color: #ccc;
+            background-color: transparent;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #ccc;
+            padding: 40px 20px;
+        }
+
+        .new-topic-form {
+            padding: 12px;
+            border-bottom: 1px solid #e8e8e6;
+            display: flex;
+            gap: 8px;
+        }
+
+        .new-topic-form input {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #e8e8e6;
+            font-size: 13px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e8e8e6;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .color-btn {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .color-btn.selected {
+            border: 3px solid #000;
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            transition: all 0.2s;
+        }
+
+        .icon-btn.selected {
+            border: 2px solid #333;
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .customization-label {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="header">
+            <div>
+                <h1>📚 Study Task Master</h1>
+                <p>Organize your learning journey</p>
+            </div>
+            <div class="progress-ring">
+                <svg width="100" height="100" style="transform: rotate(-90deg);">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#e8e8e6" stroke-width="3" opacity="0.1"/>
+                    <circle id="progressCircle" cx="50" cy="50" r="45" fill="none" stroke="#FF6B6B" stroke-width="3" stroke-dasharray="282.6" stroke-dashoffset="282.6" style="stroke-linecap: round; transition: stroke-dashoffset 0.6s ease;"/>
+                    <text id="progressText" x="50" y="55" text-anchor="middle" style="font-size: 18px; font-weight: 700; fill: #1a1a1a;">0%</text>
+                </svg>
+                <div style="font-size: 12px; color: #999; margin-top: 4px; font-weight: 600;">Overall Progress</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Topics</h2>
+                    <button class="btn-small" onclick="toggleNewTopicForm()">➕</button>
+                </div>
+
+                <div id="newTopicForm" class="new-topic-form" style="display: none;">
+                    <input type="text" id="newTopicInput" placeholder="Topic name..." onkeypress="if(event.key==='Enter') addTopic()">
+                    <button class="btn-small" onclick="addTopic()">✓</button>
+                </div>
+
+                <div id="topicsList" class="topics-list"></div>
+            </div>
+
+            <!-- Tasks Panel -->
+            <div class="tasks-panel">
+                <div id="tasksContent" style="display: flex; flex-direction: column; height: 100%;">
+                    <div class="empty-message">Create a topic to get started</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for customization -->
+    <div id="customizeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Customize Topic</h3>
+                <button class="btn-small" onclick="closeModal()">✕</button>
+            </div>
+
+            <div class="customization-label">Color</div>
+            <div id="colorGrid" class="color-grid"></div>
+
+            <div class="customization-label" style="margin-top: 24px;">Icon</div>
+            <div id="iconGrid" class="icon-grid"></div>
+        </div>
+    </div>
+
+    <script>
+        const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#F7DC6F', '#BB8FCE', '#85C1E2', '#F8B195', '#A8D5BA'];
+        const icons = ['📚', '🧠', '✏️', '🎯', '💡', '🔬', '📊', '🎓', '⭐', '🚀'];
+
+        let topics = [];
+        let tasks = [];
+        let customizations = {};
+        let activeTopic = null;
+        let customizingTopic = null;
+
+        // Load data
+        function loadData() {
+            const savedTopics = localStorage.getItem('studyTopics');
+            const savedTasks = localStorage.getItem('studyTasks');
+            const savedCustom = localStorage.getItem('studyCustomizations');
+
+            if (savedTopics) topics = JSON.parse(savedTopics);
+            if (savedTasks) tasks = JSON.parse(savedTasks);
+            if (savedCustom) customizations = JSON.parse(savedCustom);
+
+            render();
+        }
+
+        // Save data
+        function saveData() {
+            localStorage.setItem('studyTopics', JSON.stringify(topics));
+            localStorage.setItem('studyTasks', JSON.stringify(tasks));
+            localStorage.setItem('studyCustomizations', JSON.stringify(customizations));
+        }
+
+        // Add topic
+        function addTopic() {
+            const input = document.getElementById('newTopicInput');
+            const name = input.value.trim();
+            if (!name) return;
+
+            const topic = {
+                id: Date.now(),
+                name: name,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                icon: icons[Math.floor(Math.random() * icons.length)]
+            };
+
+            topics.push(topic);
+            activeTopic = topic.id;
+            input.value = '';
+            document.getElementById('newTopicForm').style.display = 'none';
+            saveData();
+            render();
+        }
+
+        // Delete topic
+        function deleteTopic(id) {
+            topics = topics.filter(t => t.id !== id);
+            tasks = tasks.filter(t => t.topicId !== id);
+            if (activeTopic === id) activeTopic = topics.length > 0 ? topics[0].id : null;
+            saveData();
+            render();
+        }
+
+        // Add task
+        function addTask() {
+            if (!activeTopic) return;
+            const input = document.getElementById('taskInput');
+            const title = input.value.trim();
+            if (!title) return;
+
+            tasks.push({
+                id: Date.now(),
+                topicId: activeTopic,
+                title: title,
+                completed: false,
+                priority: 'medium'
+            });
+
+            input.value = '';
+            saveData();
+            render();
+        }
+
+        // Toggle task
+        function toggleTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) task.completed = !task.completed;
+            saveData();
+            render();
+        }
+
+        // Delete task
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            saveData();
+            render();
+        }
+
+        // Get topic tasks
+        function getTopicTasks(topicId) {
+            return tasks.filter(t => t.topicId === topicId);
+        }
+
+        // Get completion percentage
+        function getPercentage(topicId) {
+            const topicTasks = getTopicTasks(topicId);
+            if (topicTasks.length === 0) return 0;
+            return Math.round((topicTasks.filter(t => t.completed).length / topicTasks.length) * 100);
+        }
+
+        // Get overall percentage
+        function getOverallPercentage() {
+            if (tasks.length === 0) return 0;
+            return Math.round((tasks.filter(t => t.completed).length / tasks.length) * 100);
+        }
+
+        // Render
+        function render() {
+            const overall = getOverallPercentage();
+            document.getElementById('progressText').textContent = overall + '%';
+            document.getElementById('progressCircle').style.strokeDashoffset = 282.6 - (overall / 100) * 282.6;
+
+            // Render topics
+            const topicsList = document.getElementById('topicsList');
+            topicsList.innerHTML = topics.map(topic => {
+                const percentage = getPercentage(topic.id);
+                const taskCount = getTopicTasks(topic.id).length;
+                const custom = customizations[topic.id] || { color: topic.color, icon: topic.icon };
+
+                return `
+                    <div class="topic-item ${activeTopic === topic.id ? 'active' : ''}" onclick="selectTopic(${topic.id})" style="border-left-color: ${activeTopic === topic.id ? custom.color : 'transparent'}">
+                        <div style="font-size: 20px; margin-right: 8px;">${custom.icon}</div>
+                        <div class="topic-content">
+                            <div class="topic-name">${topic.name}</div>
+                            <div class="topic-meta">
+                                <span>${taskCount} tasks</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${percentage}%; background-color: ${custom.color};"></div>
+                                </div>
+                                <span>${percentage}%</span>
+                            </div>
+                        </div>
+                        <button class="btn-small" onclick="event.stopPropagation(); openCustomize(${topic.id})">🎨</button>
+                        <button class="btn-small" onclick="event.stopPropagation(); deleteTopic(${topic.id})">🗑</button>
+                    </div>
+                `;
+            }).join('');
+
+            // Render tasks
+            const tasksContent = document.getElementById('tasksContent');
+            if (!activeTopic) {
+                tasksContent.innerHTML = '<div class="empty-message">Create a topic to get started</div>';
+                return;
+            }
+
+            const activeTasks = getTopicTasks(activeTopic);
+            const topic = topics.find(t => t.id === activeTopic);
+            const completed = activeTasks.filter(t => t.completed).length;
+
+            tasksContent.innerHTML = `
+                <div class="tasks-header">
+                    <h2>${topic.name}</h2>
+                    <p>${completed} of ${activeTasks.length} tasks completed</p>
+                </div>
+                <div class="add-task-form">
+                    <input type="text" id="taskInput" placeholder="Add a new task..." onkeypress="if(event.key==='Enter') addTask()">
+                    <button class="btn-add" onclick="addTask()">➕</button>
+                </div>
+                <div class="tasks-list">
+                    ${activeTasks.length === 0 ? '<div class="empty-message">No tasks yet. Add one to get started!</div>' : activeTasks.map(task => `
+                        <div class="task-item">
+                            <button class="checkbox" onclick="toggleTask(${task.id})" style="border-color: #FF6B6B; background-color: ${task.completed ? '#FF6B6B' : 'transparent'}">
+                                ${task.completed ? '✓' : ''}
+                            </button>
+                            <div class="task-content">
+                                <div class="task-title ${task.completed ? 'completed' : ''}">${task.title}</div>
+                            </div>
+                            <button class="btn-icon delete" onclick="deleteTask(${task.id})">🗑</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // UI Functions
+        function selectTopic(id) {
+            activeTopic = id;
+            render();
+        }
+
+        function toggleNewTopicForm() {
+            const form = document.getElementById('newTopicForm');
+            form.style.display = form.style.display === 'none' ? 'flex' : 'none';
+            if (form.style.display === 'flex') {
+                document.getElementById('newTopicInput').focus();
+            }
+        }
+
+        function openCustomize(topicId) {
+            customizingTopic = topicId;
+            const modal = document.getElementById('customizeModal');
+            modal.classList.add('show');
+
+            // Render color grid
+            const colorGrid = document.getElementById('colorGrid');
+            const current = customizations[topicId] || { color: topics.find(t => t.id === topicId).color };
+            colorGrid.innerHTML = colors.map(color => `
+                <button class="color-btn ${current.color === color ? 'selected' : ''}" style="background-color: ${color};" onclick="setColor('${color}')"></button>
+            `).join('');
+
+            // Render icon grid
+            const iconGrid = document.getElementById('iconGrid');
+            iconGrid.innerHTML = icons.map(icon => `
+                <button class="icon-btn ${current.icon === icon ? 'selected' : ''}" onclick="setIcon('${icon}')">${icon}</button>
+            `).join('');
+        }
+
+        function closeModal() {
+            document.getElementById('customizeModal').classList.remove('show');
+        }
+
+        function setColor(color) {
+            if (!customizations[customizingTopic]) customizations[customizingTopic] = { icon: topics.find(t => t.id === customizingTopic).icon };
+            customizations[customizingTopic].color = color;
+            saveData();
+            render();
+            openCustomize(customizingTopic);
+        }
+
+        function setIcon(icon) {
+            if (!customizations[customizingTopic]) customizations[customizingTopic] = { color: topics.find(t => t.id === customizingTopic).color };
+            customizations[customizingTopic].icon = icon;
+            saveData();
+            render();
+            openCustomize(customizingTopic);
+        }
+
+        // Initialize
+        loadData();
+    </script>
+</body>
+</html>

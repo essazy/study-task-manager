@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Download Study Task Manager - A comprehensive study task management application">
+    <meta name="theme-color" content="#FF6B6B">
+    <title>Study Task Manager - Download</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .features {
+            text-align: left;
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .features h3 {
+            color: #1a1a1a;
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .feature-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .feature-item::before {
+            content: "✓";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .download-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .download-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .download-button:active {
+            transform: translateY(-1px);
+        }
+
+        .info-text {
+            color: #999;
+            font-size: 14px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .info-text strong {
+            color: #1a1a1a;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 40px auto;
+        }
+
+        .section {
+            text-align: left;
+            margin-top: 40px;
+        }
+
+        .section h2 {
+            color: #1a1a1a;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .section p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .quick-start {
+            background: #fff8f0;
+            border-left: 4px solid #FF6B6B;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .quick-start h3 {
+            color: #FF6B6B;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .quick-start ol {
+            margin-left: 20px;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .quick-start li {
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid #e8e8e6;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+            margin: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .download-button {
+                padding: 15px 40px;
+                font-size: 16px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">📚</div>
+        
+        <h1>Study Task Manager</h1>
+        <p class="subtitle">Organize your learning, track your progress</p>
+
+        <div class="features">
+            <h3>What You Get</h3>
+            <div class="feature-list">
+                <div class="feature-item">Create and manage study tasks by topic</div>
+                <div class="feature-item">Track overall and per-topic progress</div>
+                <div class="feature-item">Customize with 10 colors and 10 icons</div>
+                <div class="feature-item">Auto-saves to your browser</div>
+                <div class="feature-item">Works completely offline</div>
+                <div class="feature-item">No setup needed - just download and use!</div>
+            </div>
+        </div>
+
+        <!-- Download Button -->
+        <a href="index.html" download="StudyTaskManager.html" class="download-button">
+            ⬇️ Download Study Task Manager
+        </a>
+
+        <div class="info-text">
+            <strong>Single file.</strong> All features included.<br>
+            Open in any browser. No installation needed.
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Quick Start -->
+        <div class="quick-start">
+            <h3>⚡ Quick Start</h3>
+            <ol>
+                <li><strong>Download</strong> the file above</li>
+                <li><strong>Double-click</strong> the downloaded file</li>
+                <li><strong>Add a topic</strong> (like "Math" or "Spanish")</li>
+                <li><strong>Add tasks</strong> to your topic</li>
+                <li><strong>Check them off</strong> as you complete them</li>
+                <li><strong>Watch your progress grow!</strong> 📈</li>
+            </ol>
+        </div>
+
+        <!-- Features Section -->
+        <div class="section">
+            <h2>✨ Key Features</h2>
+            <p>
+                <strong>Task Management:</strong> Create, edit, delete tasks organized by custom topics. Mark tasks complete and watch them visually update.
+            </p>
+            <p style="margin-top: 15px;">
+                <strong>Progress Tracking:</strong> See your overall progress with an animated progress ring. Track per-topic completion percentages with mini progress bars.
+            </p>
+            <p style="margin-top: 15px;">
+                <strong>Customization:</strong> Choose from 10 beautiful colors and 10 study emojis to personalize each topic. Set priority levels for tasks.
+            </p>
+            <p style="margin-top: 15px;">
+                <strong>Auto-Save:</strong> All your data saves automatically. Your tasks will be exactly where you left them when you come back.
+            </p>
+        </div>
+
+        <!-- Requirements Section -->
+        <div class="section">
+            <h2>🖥️ Requirements</h2>
+            <p>
+                <strong>Browser:</strong> Chrome, Firefox, Safari, or Edge (any recent version)<br>
+                <strong>Storage:</strong> No installation needed. Works entirely in your browser.<br>
+                <strong>Internet:</strong> Optional. Works completely offline.
+            </p>
+        </div>
+
+        <!-- Badges -->
+        <div style="margin-top: 30px; text-align: center;">
+            <span class="badge">📱 Responsive</span>
+            <span class="badge">⚡ Fast</span>
+            <span class="badge">🔒 Private</span>
+            <span class="badge">💾 Auto-save</span>
+            <span class="badge">🎨 Beautiful</span>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Study Task Manager v1.0 | Built for students and lifelong learners</p>
+        </div>
+    </div>
+
+    <script>
+        // Optional: Track downloads (console log)
+        document.querySelector('.download-button').addEventListener('click', function() {
+            console.log('Download started at:', new Date().toLocaleString());
+        });
+    </script>
+</body>
+</html>
